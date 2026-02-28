@@ -32,18 +32,37 @@ public class Sala
     public void AggiungiAddetto(string addetto)
     {
         addetti.Add(addetto);
+    }   
+
+    public int PostiLiberi(Sala sala)
+    {
+        int postiLiberi = 0;
+
+        foreach (Posto posto in sala.posti)
+        {
+            if (posto.ToString().Contains("Libero"))
+            {
+                postiLiberi++;
+            }
+        }
+
+        return postiLiberi;
     }
 
-    public int SaleOccupate()
+    public int PostiOccupati(Sala sala)
     {
-        return posti.Count(p => p.ToString().Contains("Occupato"));
-    }
-    public int SaleVuote()
-    {
-        return posti.Count(p => p.ToString().Contains("Libero"));
-    }
+        int postiOccupati = 0;
 
-    
+        foreach (Posto posto in sala.posti)
+        {
+            if (posto.ToString().Contains("Occupato"))
+            {
+                postiOccupati++;
+            }
+        }
+
+        return postiOccupati;
+    }
 
     public override string ToString()
     {

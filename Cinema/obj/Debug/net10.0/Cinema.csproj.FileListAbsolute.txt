@@ -1,0 +1,14 @@
+/Users/nicolag/Cinema/Cinema/bin/Debug/net10.0/Cinema
+/Users/nicolag/Cinema/Cinema/bin/Debug/net10.0/Cinema.deps.json
+/Users/nicolag/Cinema/Cinema/bin/Debug/net10.0/Cinema.runtimeconfig.json
+/Users/nicolag/Cinema/Cinema/bin/Debug/net10.0/Cinema.dll
+/Users/nicolag/Cinema/Cinema/bin/Debug/net10.0/Cinema.pdb
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.AssemblyInfoInputs.cache
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.AssemblyInfo.cs
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.csproj.CoreCompileInputs.cache
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.dll
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/refint/Cinema.dll
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.pdb
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.genruntimeconfig.cache
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/ref/Cinema.dll
