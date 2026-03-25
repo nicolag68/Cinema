@@ -12,3 +12,4 @@
 /Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.pdb
 /Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.genruntimeconfig.cache
 /Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/ref/Cinema.dll
+/Users/nicolag/Cinema/Cinema/obj/Debug/net10.0/Cinema.sourcelink.json

@@ -1,13 +1,7 @@
 public class Cinema
 {
-    private List<Sala> sale;
     private string nome;
-
-    public Cinema()
-    {
-        this.nome = "";
-        this.sale = new List<Sala>();
-    }
+    private List<Sala> sale;
 
     public Cinema(string nome)
     {
@@ -20,38 +14,32 @@ public class Cinema
         sale.Add(sala);
     }
 
-    public List<Sala> SaleOccupate(Sala sala)
+    public List<Sala> GetSale()
     {
-        List<Sala> saleOccupate = new List<Sala>();
-
-        foreach (Sala s in sale)
-        {
-            if (s.PostiOccupati(sala) > 10)
-            {
-                saleOccupate.Add(s);
-            }
-        }
-
-        return saleOccupate;
+        return sale;
     }
-
-    public List<Sala> SaleVuote(Sala sala)
+    public int saleOccupate()
     {
-        List<Sala> salevuote = new List<Sala>();
-
-        foreach (Sala s in sale)
+        int countOccupate = 0;
+        foreach (var sala in sale)
         {
-            if (s.PostiOccupati(s) == 0)
-            {
-                salevuote.Add(s);
-            }
+            if (sala.PostiOccupati() >= 10) countOccupate++;
         }
-
-        return salevuote;
+        return countOccupate;
+    }
+    public int saleVuote()
+    {
+        int countLibere = 0;
+        foreach (var sala in sale)
+        {
+            if (sala.PostiOccupati() < 10) countLibere++;
+        }
+        return countLibere;
     }
 
     public override string ToString()
     {
-        return $"Cinema: {nome}, Sale: {string.Join(", ", sale)}";
+        string stringaSale = string.Join("\n", sale);
+        return $"Cinema: {nome}\n\nSale:\n{stringaSale}\n\nSale Occupate: {saleOccupate()}\nSale Libere: {saleVuote()}";
     }
 }

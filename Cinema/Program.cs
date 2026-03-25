@@ -1,66 +1,50 @@
-﻿Posto posto1 = new Posto('B', 5, "Standard", "Libero");
-Posto posto2 = new Posto('C', 10, "VIP", "Occupato");
-// Posto posto3 = new Posto('D', 15, "Standard", "Libero");
-// Posto posto4 = new Posto('E', 20, "VIP", "Occupato");
-// Posto posto5 = new Posto('F', 25, "Standard", "Libero");
-Posto posto6 = new Posto('G', 30, "VIP", "Occupato");
-Posto posto7 = new Posto('H', 35, "Standard", "Libero");
-// Posto posto8 = new Posto('I', 40, "VIP", "Occupato");
-// Posto posto9 = new Posto('J', 45, "Standard", "Libero");
-// Posto posto10 = new Posto('K', 50, "VIP", "Occupato");
-Posto posto11 = new Posto('L', 55, "Standard", "Libero");
-Posto posto12 = new Posto('M', 60, "VIP", "Occupato");
-// Posto posto13 = new Posto('N', 65, "Standard", "Libero");
-// Posto posto14 = new Posto('O', 70, "VIP", "Occupato");
-// Posto posto15 = new Posto('P', 75, "Standard", "Libero");
-Posto posto16 = new Posto('Q', 80, "VIP", "Occupato");
-Posto posto17 = new Posto('R', 85, "Standard", "Libero");
-// Posto posto18 = new Posto('S', 90, "VIP", "Occupato");
-// Posto posto19 = new Posto('T', 95, "Standard", "Libero");
-// Posto posto20 = new Posto('U', 100, "VIP", "Occupato");
+﻿// * Creazione di un cinema con più sale, ognuna con posti di diversi tipi e stati
+void PopolaSala(Sala sala, int numeroPosti, int postiOccupati, char filaIniziale = 'A')
+{
+    int postiPerFila = 10;
+    for (int i = 0; i < numeroPosti; i++)
+    {
+        char fila = (char)(filaIniziale + (i / postiPerFila));
+        int numero = (i % postiPerFila) + 1;
+        Posto.Tipo tipo = Posto.Tipo.NORMAL;
+        Posto.Stato stato = (i < postiOccupati) ? Posto.Stato.occupato : Posto.Stato.libero;
 
-Sala sala1 = new Sala("Sala 1", 100, 4);
-Sala sala2 = new Sala("Sala 2", 150, 6);
-Sala sala3 = new Sala("Sala 3", 200, 8);
-Sala sala4 = new Sala("Sala 4", 250, 10);
+        // alterniamo qualche tipo per varietà
+        if (i % 7 == 0) tipo = Posto.Tipo.VIP;
+        else if (i % 5 == 0) tipo = Posto.Tipo.PREMIUM;
 
+        Posto p = new Posto(fila, numero, tipo, stato);
+        sala.AggiungiPosto(p);
+    }
+}
+// * Creazione di un cinema con più sale, ognuna con posti di diversi tipi e stati
+Sala sala1 = new Sala("Sala 1", 30, 3);
+Sala sala2 = new Sala("Sala 2", 25, 4);
+Sala sala3 = new Sala("Sala 3", 20, 2);
 
-sala1.AggiungiPosto(posto1);
-sala1.AggiungiPosto(posto2);
-// sala1.AggiungiPosto(posto3);
-// sala1.AggiungiPosto(posto4);
-// sala1.AggiungiPosto(posto5);
+// * Popoliamo le sale con posti, alcuni occupati e altri liberi
+PopolaSala(sala1, 20, 5, 'A');
+PopolaSala(sala2, 22, 8, 'C');
+PopolaSala(sala3, 20, 2, 'E');
 
-sala2.AggiungiPosto(posto6);
-sala2.AggiungiPosto(posto7);
-// sala2.AggiungiPosto(posto8);
-// sala2.AggiungiPosto(posto9);
-// sala2.AggiungiPosto(posto10);
-
-sala3.AggiungiPosto(posto11);
-sala3.AggiungiPosto(posto12);
-// sala3.AggiungiPosto(posto13);
-// sala3.AggiungiPosto(posto14);
-// sala3.AggiungiPosto(posto15);
-
-sala4.AggiungiPosto(posto16);
-sala4.AggiungiPosto(posto17);
-// sala4.AggiungiPosto(posto18);
-// sala4.AggiungiPosto(posto19);
-// sala4.AggiungiPosto(posto20);
-
+// * Aggiungiamo addetti alle sale
+sala1.AggiungiAddetto("Giovanni Bianchi");
 sala1.AggiungiAddetto("Mario Rossi");
-sala2.AggiungiAddetto("Luigi Bianchi");
-sala3.AggiungiAddetto("Giovanni Verdi");
-sala4.AggiungiAddetto("Francesca Neri");
 
+sala2.AggiungiAddetto("Anna Verdi");
+sala2.AggiungiAddetto("Luca Bianchi");
 
-Cinema cinema1 = new Cinema("Cinema Paradiso");
+sala3.AggiungiAddetto("Carla Neri");
 
+// * Creazione del cinema e aggiunta delle sale
+Cinema cinema = new Cinema("Cinema Centrale");
+cinema.AggiungiSala(sala1);
+cinema.AggiungiSala(sala2);
+cinema.AggiungiSala(sala3);
 
-Console.WriteLine(cinema1);
+Console.WriteLine(cinema);
 
-
-
-
-
+// * Verifica del numero di sale occupate e libere
+Console.WriteLine($"{sala1.GetCapienza()} capienza - Posti occupati: {sala1.PostiOccupati()}");
+Console.WriteLine($"{sala2.GetCapienza()} capienza - Posti occupati: {sala2.PostiOccupati()}");
+Console.WriteLine($"{sala3.GetCapienza()} capienza - Posti occupati: {sala3.PostiOccupati()}");

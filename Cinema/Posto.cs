@@ -1,29 +1,33 @@
 public class Posto
 {
-    private char fila;
+
+    public enum Tipo { NORMAL, VIP, PREMIUM };
+    public enum Stato { libero, occupato };
+    private char Fila;
     private int numero;
-    private  string tipo;
-    private string stato;
 
-    public Posto()
+    private Tipo tipo;
+    private Stato stato;
+
+    public Posto(char postoFila, int postoNumero, Tipo postoTipo, Stato postoStato)
     {
-        this.fila = 'A';
-        this.numero = 0;
-        this.tipo = "";
-        this.stato = "";
-
+        this.Fila = postoFila;
+        this.numero = postoNumero;
+        this.tipo = postoTipo;
+        this.stato = postoStato;
     }
 
-    public Posto(char fila, int numero, string tipo, string stato)
+    public Stato GetStato()
     {
-        this.fila = fila;
-        this.numero = numero;
-        this.tipo = tipo;
-        this.stato = stato;
+        return stato;
     }
-
+    
     public override string ToString()
     {
-        return $"Fila: {fila}, Numero: {numero}, Tipo: {tipo}, Stato: {stato}";
+        return $"Posto: {Fila}{numero}, Tipo: {tipo}, Stato: {stato}";
     }
+
+
+
+
 }
